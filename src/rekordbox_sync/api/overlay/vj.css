@@ -1,0 +1,123 @@
+/* VJ feed: plain deck text for the VJ's own PC. Big, high-contrast,
+   readable at a glance; no artwork, the text is the payload. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: #0a0a0c;
+  color: #f5f5f5;
+  font-family: "Segoe UI", "Yu Gothic UI", "Hiragino Kaku Gothic ProN", sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 20px;
+}
+
+.app-name {
+  font-size: 15px;
+  letter-spacing: 0.2em;
+  color: #a3a3a3;
+}
+
+.status {
+  font-size: 14px;
+  color: #a3a3a3;
+}
+
+.status.error {
+  color: #f87171;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 800px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
+
+.deck {
+  border: 1px solid #2a2a30;
+  border-radius: 12px;
+  padding: 24px;
+  background: #121215;
+}
+
+.deck.unloaded {
+  opacity: 0.45;
+}
+
+.deck-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.deck-name {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  color: #fb923c;
+}
+
+.badge {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fb923c;
+  color: #0a0a0c;
+}
+
+.title {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.artist {
+  font-size: 26px;
+  margin-top: 8px;
+  color: #d4d4d8;
+  overflow-wrap: anywhere;
+}
+
+.work {
+  font-size: 18px;
+  margin-top: 10px;
+  color: #a3a3a3;
+  min-height: 1.4em;
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  margin-top: 18px;
+  font-size: 15px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid #3f3f46;
+  background: #1c1c20;
+  color: #f5f5f5;
+  cursor: pointer;
+}
+
+.copy:hover {
+  border-color: #fb923c;
+}
+
+.copy:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
