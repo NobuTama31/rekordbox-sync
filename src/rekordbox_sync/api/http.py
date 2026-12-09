@@ -226,9 +226,18 @@ def _make_handler(
 
 class HttpServer:
     def __init__(
-        self, provider: SnapshotProvider, port: int = 8765, *, catalog: SongCatalog | None = None, track_metadata=None
+        self,
+        provider: SnapshotProvider,
+        port: int = 8765,
+        *,
+        host: str = "127.0.0.1",
+        catalog: SongCatalog | None = None,
+        track_metadata=None,
     ):
         self._provider = provider
+        # Loopback is the default on purpose: the API is unauthenticated, so
+        # exposing it to the local network is an explicit opt-in via host.
+        self._host = host
         self._port = port
         self._catalog = catalog
         self._track_metadata = track_metadata
@@ -245,7 +254,7 @@ class HttpServer:
     def start(self) -> None:
         if self._server is not None:
             return
-        self._server = _DrainingHttpServer(("127.0.0.1", self._port), BaseHTTPRequestHandler)
+        self._server = _DrainingHttpServer((self._host, self._port), BaseHTTPRequestHandler)
         metadata = (
             _StoppingLookup(self._track_metadata, self._server.stopping) if self._track_metadata is not None else None
         )

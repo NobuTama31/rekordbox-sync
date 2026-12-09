@@ -271,6 +271,16 @@ class HttpTests(unittest.TestCase):
             urllib.request.urlopen(request)
         self.assertEqual(raised.exception.code, 304)
 
+    def test_bind_host_defaults_to_loopback(self):
+        self.assertEqual(self.server.address[0], "127.0.0.1")
+
+    def test_bind_host_can_open_to_network(self):
+        provider = _StubProvider(_snapshot([_deck("1", "T1", "A1")]))
+        with HttpServer(provider, port=0, host="0.0.0.0") as server:
+            self.assertEqual(server.address[0], "0.0.0.0")
+            with urllib.request.urlopen(f"http://127.0.0.1:{server.address[1]}/health") as response:
+                self.assertEqual(response.status, 200)
+
 
 if __name__ == "__main__":
     unittest.main()

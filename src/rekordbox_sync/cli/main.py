@@ -33,6 +33,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Rekordbox live state library tools")
     sub = parser.add_subparsers(dest="command", required=True)
     serve = sub.add_parser("serve", help="Serve local HTTP API")
+    serve.add_argument(
+        "--host",
+        default="127.0.0.1",
+        help="Bind address (default: 127.0.0.1; use 0.0.0.0 to share with other devices on the local network)",
+    )
     serve.add_argument("--port", type=int, default=8765)
     serve.add_argument("--midi-port", default="DDJ-FLX4 0")
     serve.add_argument("--catalog", type=Path, help="Optional CSV song metadata catalog")
@@ -127,7 +132,7 @@ def main(argv=None):
             if service is not None:
                 service.start(monitor.snapshot)
             try:
-                with HttpServer(monitor, args.port, catalog=catalog, track_metadata=service) as server:
+                with HttpServer(monitor, args.port, host=args.host, catalog=catalog, track_metadata=service) as server:
                     print(f"Live state: http://{server.address[0]}:{server.address[1]}/state", flush=True)
                     # Serve until interrupted. Startup nests monitor
                     # -> metadata service -> server; teardown unwinds
