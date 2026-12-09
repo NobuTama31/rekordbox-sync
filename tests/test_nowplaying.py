@@ -271,6 +271,18 @@ class HttpTests(unittest.TestCase):
             urllib.request.urlopen(request)
         self.assertEqual(raised.exception.code, 304)
 
+    def test_vj_files_served(self):
+        with urllib.request.urlopen(self.base + "/vj") as response:
+            body = response.read().decode("utf-8")
+            self.assertEqual(response.headers.get_content_type(), "text/html")
+        self.assertIn("/vj.js", body)
+        self.assertIn("/vj.css", body)
+        with urllib.request.urlopen(self.base + "/vj.css") as response:
+            self.assertEqual(response.headers.get_content_type(), "text/css")
+        with urllib.request.urlopen(self.base + "/vj.js") as response:
+            self.assertEqual(response.headers.get_content_type(), "text/javascript")
+            self.assertIn("/state/enriched", response.read().decode("utf-8"))
+
     def test_bind_host_defaults_to_loopback(self):
         self.assertEqual(self.server.address[0], "127.0.0.1")
 

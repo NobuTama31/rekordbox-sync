@@ -22,6 +22,11 @@ _OVERLAY_FILES = {
     "/overlay": ("index.html", "text/html; charset=utf-8"),
     "/overlay.css": ("overlay.css", "text/css; charset=utf-8"),
     "/overlay.js": ("overlay.js", "text/javascript; charset=utf-8"),
+    # The VJ feed is a separate page, not an overlay variant: it lists
+    # both decks' loaded tracks as copyable text for the VJ's own PC.
+    "/vj": ("vj.html", "text/html; charset=utf-8"),
+    "/vj.css": ("vj.css", "text/css; charset=utf-8"),
+    "/vj.js": ("vj.js", "text/javascript; charset=utf-8"),
 }
 _DRAIN_TIMEOUT_SECONDS = 2.0
 
